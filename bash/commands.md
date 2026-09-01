@@ -115,6 +115,21 @@ xの部分は、x: execute（実行）、r: read（読み取り）、w: write（
 リモート先の指定 :  [ユーザ名]@[ホスト名]:[ディレクトリ]  
 ex : bitnami@host.net:/tmp  
 
+## sudo でしか読めないファイルをパスワードなしでローカルへコピーする
+
+`scp` では自分の権限で読めないファイルは取得できないが、`sudo` で読み取り可能な場合はリモート側で `sudo -n tar` を実行する方式で取得可能
+
+```bash
+ssh -i [鍵ファイル] [user]@[hostname] \
+  'sudo -n tar -C /var/log/httpd -czf - access_log ssl_access_log error_log ssl_error_log' \
+  > ~/Documents/httpd-logs.tar.gz
+```
+
+- `/var/log/httpd` 配下のログを `tar` で gzip 圧縮しながら標準出力へ流す
+- `ssh` の標準出力をそのままローカルの `.tar.gz` にリダイレクトする
+- `scp` ではなく `ssh` を使うことで、`sudo` 権限で読めるファイルだけをコピーできる
+- `sudo` がパスワード要求する環境だと `-n` により失敗するので注意
+
 ## head/tail
 - 行数指定 : -n
 
