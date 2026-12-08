@@ -2,5 +2,5 @@
 <line x1="84" y1="24" x2="312" y2="252" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 5"/><line x1="72" y1="138" x2="324" y2="138" stroke="#D85A30" stroke-width="2"/>
 <rect x="100" y="290" width="196" height="28" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/><rect x="100" y="290" width="28" height="28" fill="#2C2C2A"/><rect x="156" y="290" width="84" height="28" fill="#2C2C2A"/><rect x="268" y="290" width="28" height="28" fill="#2C2C2A"/>
 <text class="th" x="114" y="342" text-anchor="middle">1</text><text class="th" x="142" y="342" text-anchor="middle">1</text><text class="th" x="198" y="342" text-anchor="middle">3</text><text class="th" x="254" y="342" text-anchor="middle">1</text><text class="th" x="282" y="342" text-anchor="middle">1</text>
-<line class="leader" x1="324" y1="138" x2="352" y2="138"/><text class="th" x="360" y="142">横に走査した線</text><line class="leader" x1="312" y1="252" x2="352" y2="236"/><text class="th" x="360" y="240">斜めの線でも同じ比になる</text>
+<line class="leader" x1="324" y1="138" x2="352" y2="138"/><text class="th" x="360" y="142">横に走査した線</text><line class="leader" x1="312" y1="252" x2="352" y2="236"/><text class="th" x="360" y="240">中心を通れば斜めでも同じ比</text>
 <text class="ts" x="360" y="308">線の上に現れる色の並び</text><text class="ts" x="360" y="342">幅の比（マス数）</text></svg>
