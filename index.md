@@ -115,4 +115,7 @@ These are my personal technical memos, which I add whenever I notice something u
 ### 文字コード
 - [文字のこと/主に日本語の取り扱い、歴史](character/kanji-history.html)
 
+### QRコード
+- [QRコードの仕組み 全体像と構造](qr/overview.html)
+
 ---
