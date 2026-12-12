@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img"><title>Stable Diffusion の生成時の構成</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:14px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.core{fill:#FAECE7;stroke:#993C1D}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.bw{stroke:#993C1D;stroke-width:2;fill:none}.tf{font-size:12px;fill:#0F6E56}.tb{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="300" fill="#FFFFFF"/>
+<rect class="box" x="20" y="30" width="90" height="44" rx="6"/><text class="th" x="65" y="57" text-anchor="middle">プロンプト</text>
+<rect class="box" x="150" y="30" width="200" height="44" rx="6"/><text class="th" x="250" y="57" text-anchor="middle">テキストエンコーダ</text>
+<line class="fw" x1="112" y1="52" x2="146" y2="52" marker-end="url(#af)"/>
+<line class="fw" x1="250" y1="76" x2="250" y2="126" marker-end="url(#af)"/>
+<text class="tf" x="262" y="98">条件 c（トークンごとのベクトルの列）</text><text class="tf" x="262" y="114">Cross-Attention で参照する</text>
+<rect class="box" x="20" y="140" width="90" height="44" rx="6"/><text class="th" x="65" y="167" text-anchor="middle">ノイズ z_T</text>
+<rect class="core" x="150" y="130" width="200" height="64" rx="6"/><text class="th" x="250" y="157" text-anchor="middle">ノイズ予測ネットワーク</text><text class="t" x="250" y="178" text-anchor="middle">＋ サンプラー（更新式）</text>
+<rect class="box" x="388" y="140" width="60" height="44" rx="6"/><text class="th" x="418" y="167" text-anchor="middle">z_0</text>
+<rect class="box" x="474" y="140" width="116" height="44" rx="6"/><text class="th" x="532" y="167" text-anchor="middle">VAE デコーダ</text>
+<rect class="box" x="616" y="140" width="52" height="44" rx="6"/><text class="th" x="642" y="167" text-anchor="middle">画像</text>
+<line class="fw" x1="112" y1="162" x2="146" y2="162" marker-end="url(#af)"/>
+<line class="fw" x1="352" y1="162" x2="384" y2="162" marker-end="url(#af)"/>
+<line class="fw" x1="450" y1="162" x2="470" y2="162" marker-end="url(#af)"/>
+<line class="fw" x1="592" y1="162" x2="612" y2="162" marker-end="url(#af)"/>
+<path class="bw" d="M300,196 C300,232 200,232 200,199" marker-end="url(#ab)"/>
+<text class="tb" x="250" y="246" text-anchor="middle">z_t から z_(t−1) への更新を繰り返す</text>
+<text class="ts" x="65" y="202" text-anchor="middle">64×64×4</text><text class="ts" x="418" y="202" text-anchor="middle">64×64×4</text><text class="ts" x="642" y="202" text-anchor="middle">512×512×3</text>
+<text class="ts" x="20" y="276">拡散は、画像そのものではなく、VAE で圧縮した潜在表現 z の上で行う（大きさは Stable Diffusion v1 の例）。</text>
+<text class="ts" x="20" y="292">学習時は、画像を VAE エンコーダで z_0 に変換し、ノイズを足した z_t からそのノイズを当てさせる。</text>
+</svg>

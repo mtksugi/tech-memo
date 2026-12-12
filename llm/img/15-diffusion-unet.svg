@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img"><title>U-Net の形</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#185FA5"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:14px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.box{fill:#F1EFE8;stroke:#888780}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.sk{stroke:#185FA5;stroke-width:2;fill:none;stroke-dasharray:6 4}.tf{font-size:12px;fill:#0F6E56}.tk{font-size:12px;fill:#185FA5}</style>
+<rect width="680" height="340" fill="#FFFFFF"/>
+<text class="ts" x="20" y="24">左半分で解像度を下げ、右半分で元の解像度に戻す。入力と出力は同じ大きさになる。</text>
+<rect class="box" x="70" y="70" width="100" height="40" rx="6"/><text class="th" x="120" y="95" text-anchor="middle">H × W</text>
+<rect class="box" x="140" y="130" width="100" height="40" rx="6"/><text class="th" x="190" y="155" text-anchor="middle">H/2 × W/2</text>
+<rect class="box" x="210" y="190" width="100" height="40" rx="6"/><text class="th" x="260" y="215" text-anchor="middle">H/4 × W/4</text>
+<rect class="box" x="290" y="250" width="100" height="40" rx="6"/><text class="th" x="340" y="275" text-anchor="middle">H/8 × W/8</text>
+<rect class="box" x="370" y="190" width="100" height="40" rx="6"/><text class="th" x="420" y="215" text-anchor="middle">H/4 × W/4</text>
+<rect class="box" x="440" y="130" width="100" height="40" rx="6"/><text class="th" x="490" y="155" text-anchor="middle">H/2 × W/2</text>
+<rect class="box" x="510" y="70" width="100" height="40" rx="6"/><text class="th" x="560" y="95" text-anchor="middle">H × W</text>
+<line class="fw" x1="28" y1="90" x2="66" y2="90" marker-end="url(#af)"/><text class="tf" x="46" y="62" text-anchor="middle">入力 x_t</text>
+<line class="fw" x1="612" y1="90" x2="650" y2="90" marker-end="url(#af)"/><text class="tf" x="632" y="62" text-anchor="middle">ノイズの予測</text>
+<line class="fw" x1="150" y1="112" x2="170" y2="127" marker-end="url(#af)"/>
+<line class="fw" x1="220" y1="172" x2="240" y2="187" marker-end="url(#af)"/>
+<line class="fw" x1="290" y1="232" x2="310" y2="247" marker-end="url(#af)"/>
+<line class="fw" x1="370" y1="248" x2="390" y2="233" marker-end="url(#af)"/>
+<line class="fw" x1="440" y1="188" x2="460" y2="173" marker-end="url(#af)"/>
+<line class="fw" x1="510" y1="128" x2="530" y2="113" marker-end="url(#af)"/>
+<line class="sk" x1="172" y1="90" x2="506" y2="90" marker-end="url(#as)"/>
+<line class="sk" x1="242" y1="150" x2="436" y2="150" marker-end="url(#as)"/>
+<line class="sk" x1="312" y1="210" x2="366" y2="210" marker-end="url(#as)"/>
+<text class="tk" x="340" y="82" text-anchor="middle">スキップ接続（同じ解像度の特徴を渡す）</text>
+<text class="tf" x="70" y="200" text-anchor="start">縮小（広い範囲を</text><text class="tf" x="70" y="216" text-anchor="start">見る）</text>
+<text class="tf" x="520" y="200" text-anchor="start">拡大（細かい位置を</text><text class="tf" x="520" y="216" text-anchor="start">復元する）</text>
+<text class="ts" x="20" y="322">拡散モデルでは、時刻 t の埋め込みを各ブロックに加える。テキスト条件は Cross-Attention で入れる。</text>
+</svg>
