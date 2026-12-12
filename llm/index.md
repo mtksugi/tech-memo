@@ -1,0 +1,45 @@
+---
+title: LLM 勉強ノート
+lang: ja
+---
+
+# LLM 勉強ノート
+
+> このシリーズは、ChatGPT との対話（2025年9月〜2026年9月）で学んだ内容の記録です。本文のまとめと画像は、Claude（AI）が作成したものです。
+
+LLM（大規模言語モデル）の仕組みを、ニューラルネットの基礎から順にたどったノート。パーセプトロンから CNN、RNN を経て Transformer に至り、そのあと LLM の学習方法と応用に進む。会話の順ではなく、話題ごとに組み直してある。
+
+リンクのない項目は、これから追加する。
+
+## 第1部 ニューラルネットの基礎
+
+1. [ニューラルネットの基礎 パーセプトロンと誤差逆伝播](01-neural-network-basics.html)
+2. Softmax と交差エントロピー
+3. CNN
+4. ResNet
+
+## 第2部 系列モデルから Transformer へ
+
+5. RNN / LSTM
+6. GRU
+7. Self-Attention と Transformer
+8. Transformer の Encoder / Decoder ブロック
+9. Decoder-only モデルと RoPE
+{: start="5"}
+
+## 第3部 LLM の学習と調整
+
+10. 次トークン予測
+11. Fine-tuning
+12. QLoRA
+13. 蒸留と DPO
+{: start="10"}
+
+## 第4部 応用と発展
+
+14. RAG
+15. MoE / Reasoning
+16. 長文モデル設計
+17. マルチモーダル学習
+18. Diffusion 系の画像生成
+{: start="14"}
