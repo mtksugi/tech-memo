@@ -40,7 +40,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 14. RAG
 15. MoE / Reasoning
 16. [長文モデル設計 文脈長と、実際に使える長さ](13-long-context.html)
-17. マルチモーダル学習
+17. [マルチモーダル学習 ViT・CLIP と、画像を LLM に入れる仕組み](14-multimodal.html)
 18. Diffusion 系の画像生成
 {: start="14"}
 

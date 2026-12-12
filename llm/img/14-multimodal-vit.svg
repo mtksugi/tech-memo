@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img"><title>ViT の流れ 画像をパッチに分け、トークンの列にして Transformer に入れる</title><defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2C2C2A"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.att{fill:#E1F5EE;stroke:#0F6E56}.cls{fill:#FAECE7;stroke:#993C1D}.fw{stroke:#2C2C2A;stroke-width:1.5;fill:none}.gw{stroke:#0F6E56;stroke-width:2;fill:none}.grid{stroke:#888780;stroke-width:1;fill:none}.tg{font-size:12px;fill:#0F6E56}.tr{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="330" fill="#FFFFFF"/>
+
+<!-- image grid -->
+<text class="th" x="80" y="28" text-anchor="middle">画像</text>
+<text class="ts" x="80" y="46" text-anchor="middle">224×224×3</text>
+<rect class="box" x="20" y="60" width="120" height="120"/>
+<path class="grid" d="M50,60 V180 M80,60 V180 M110,60 V180 M20,90 H140 M20,120 H140 M20,150 H140"/>
+<rect x="50" y="90" width="30" height="30" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text class="ts" x="80" y="200" text-anchor="middle">16×16 のパッチに分ける</text>
+<text class="ts" x="80" y="216" text-anchor="middle">（図は 4×4 に省略。</text>
+<text class="ts" x="80" y="232" text-anchor="middle">実際は 14×14 = 196 枚）</text>
+
+<!-- flatten + linear -->
+<line class="fw" x1="146" y1="120" x2="187" y2="120" marker-end="url(#ak)"/>
+<rect class="box" x="190" y="84" width="120" height="72" rx="6"/>
+<text class="t" x="250" y="108" text-anchor="middle">1枚ずつ1列に並べ</text>
+<text class="t" x="250" y="126" text-anchor="middle">線形変換する</text>
+<text class="ts" x="250" y="144" text-anchor="middle">768 次元 → d 次元</text>
+<path class="fw" d="M250,156 L250,245 L347,245" marker-end="url(#ak)"/>
+
+<!-- tokens -->
+<rect class="cls" x="350" y="230" width="44" height="30" rx="4"/><text class="t" x="372" y="250" text-anchor="middle">CLS</text>
+<rect class="att" x="400" y="230" width="44" height="30" rx="4"/><text class="t" x="422" y="250" text-anchor="middle">z1</text>
+<rect class="att" x="450" y="230" width="44" height="30" rx="4"/><text class="t" x="472" y="250" text-anchor="middle">z2</text>
+<text class="t" x="522" y="250" text-anchor="middle">…</text>
+<rect class="att" x="550" y="230" width="44" height="30" rx="4"/><text class="t" x="572" y="250" text-anchor="middle">z195</text>
+<rect class="att" x="600" y="230" width="44" height="30" rx="4"/><text class="t" x="622" y="250" text-anchor="middle">z196</text>
+<text class="ts" x="497" y="282" text-anchor="middle">先頭にクラストークンを置き、それぞれに位置埋め込みを足す</text>
+<text class="ts" x="497" y="300" text-anchor="middle">（合計 197 個、各 d 次元）</text>
+
+<!-- arrows up to encoder -->
+<line class="fw" x1="372" y1="230" x2="372" y2="194" marker-end="url(#ak)"/>
+<line class="fw" x1="422" y1="230" x2="422" y2="194" marker-end="url(#ak)"/>
+<line class="fw" x1="472" y1="230" x2="472" y2="194" marker-end="url(#ak)"/>
+<line class="fw" x1="572" y1="230" x2="572" y2="194" marker-end="url(#ak)"/>
+<line class="fw" x1="622" y1="230" x2="622" y2="194" marker-end="url(#ak)"/>
+
+<rect class="box" x="350" y="150" width="294" height="40" rx="6"/>
+<text class="t" x="497" y="175" text-anchor="middle">Transformer の Encoder（L 層）</text>
+
+<!-- outputs -->
+<line class="gw" x1="372" y1="150" x2="372" y2="104" marker-end="url(#ag)"/>
+<text class="ts" x="520" y="132" text-anchor="middle">パッチの位置の出力は、分類には使わない</text>
+<rect class="att" x="350" y="70" width="110" height="30" rx="6"/>
+<text class="t" x="405" y="90" text-anchor="middle">分類ヘッド</text>
+<line class="gw" x1="405" y1="70" x2="405" y2="44" marker-end="url(#ag)"/>
+<text class="tg" x="405" y="32" text-anchor="middle">クラスの確率</text>
+<text class="tr" x="476" y="90">CLS の位置の出力だけを使う</text>
+</svg>
