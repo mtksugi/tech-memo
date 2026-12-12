@@ -383,7 +383,7 @@ $$\frac{\partial E}{\partial W^{(l)}} = \delta^{(l)}\, h^{(l-1)\top}, \qquad \fr
 
 つまり、層がいくつあっても、出力層から順にたどれば全層の勾配が求まり、全層をまとめて更新できる。
 
-### softmax のとき
+### softmax のとき {#backprop-softmax}
 
 ここまでは、活性化関数を要素ごとに適用する前提だった。softmax は出力の各要素が入力の全要素に依存するので、$$\partial y / \partial z_2$$ は対角行列ではなく、一般の行列（ヤコビアン）になる。その場合は、
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img"><title>分類の出力層 softmax と交差エントロピーの順伝播と逆伝播</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.bw{stroke:#993C1D;stroke-width:2;fill:none}.tf{font-size:12px;fill:#0F6E56}.tb{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="300" fill="#FFFFFF"/>
+<text class="tf" x="20" y="28">順伝播（左から右へ値を計算する）</text>
+<rect class="box" x="20" y="60" width="64" height="44" rx="6"/><text class="th" x="52" y="87" text-anchor="middle">h</text>
+<rect class="box" x="184" y="60" width="64" height="44" rx="6"/><text class="th" x="216" y="87" text-anchor="middle">z</text>
+<rect class="box" x="368" y="60" width="64" height="44" rx="6"/><text class="th" x="400" y="87" text-anchor="middle">y</text>
+<rect class="box" x="572" y="60" width="64" height="44" rx="6"/><text class="th" x="604" y="87" text-anchor="middle">E</text>
+<line class="fw" x1="86" y1="82" x2="180" y2="82" marker-end="url(#af)"/><text class="tf" x="133" y="72" text-anchor="middle">V, c</text>
+<line class="fw" x1="250" y1="82" x2="364" y2="82" marker-end="url(#af)"/><text class="tf" x="307" y="72" text-anchor="middle">softmax</text>
+<line class="fw" x1="434" y1="82" x2="568" y2="82" marker-end="url(#af)"/><text class="tf" x="501" y="72" text-anchor="middle">交差エントロピー</text>
+<text class="ts" x="52" y="124" text-anchor="middle">隠れ層の出力</text>
+<text class="ts" x="216" y="124" text-anchor="middle">スコア（ロジット）</text>
+<text class="ts" x="400" y="124" text-anchor="middle">確率（和が 1）</text>
+<text class="ts" x="604" y="124" text-anchor="middle">損失</text>
+<rect class="box" x="469" y="136" width="64" height="36" rx="6"/><text class="th" x="501" y="159" text-anchor="middle">t</text>
+<line class="fw" x1="501" y1="134" x2="501" y2="90" marker-end="url(#af)"/>
+<text class="ts" x="461" y="159" text-anchor="end">正解（one-hot）</text>
+<text class="tb" x="20" y="212">逆伝播（右から左へ誤差を伝える）</text>
+<rect x="146" y="226" width="140" height="40" rx="6" fill="#FAECE7" stroke="#993C1D"/><text class="th" x="216" y="251" text-anchor="middle">δ(2) = y − t</text>
+<path class="bw" d="M628,106 L628,246 L290,246" marker-end="url(#ab)"/>
+<text class="tb" x="445" y="238" text-anchor="middle">softmax と交差エントロピーの微分をまとめる</text>
+<line class="bw" x1="216" y1="224" x2="216" y2="134" marker-end="url(#ab)"/>
+<text class="ts" x="20" y="288">E を z で微分した結果が y − t になる。ここから先の逆伝播は前回と同じ。</text>
+</svg>
