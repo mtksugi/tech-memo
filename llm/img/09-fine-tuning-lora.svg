@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img"><title>LoRA: 凍結した重み W0 の横に、低ランクの経路 B A を足す</title><defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.new{fill:#FAECE7;stroke:#993C1D}.g{stroke:#5F5E5A;stroke-width:2;fill:none}.r{stroke:#993C1D;stroke-width:2;fill:none}.tr{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="320" fill="#FFFFFF"/>
+<text class="ts" x="20" y="28">灰色: 事前学習済みの重み（凍結。勾配で更新しない）</text>
+<text class="tr" x="380" y="28">赤: LoRA で追加する行列（ここだけ学習する）</text>
+<rect class="box" x="20" y="138" width="64" height="44" rx="6"/><text class="th" x="52" y="165" text-anchor="middle">x</text>
+<text class="ts" x="52" y="200" text-anchor="middle">k 次元</text>
+<polyline class="g" points="84,160 124,160 124,85 206,85" marker-end="url(#ag)"/>
+<polyline class="r" points="124,160 124,235 156,235" marker-end="url(#ar)"/>
+<rect class="box" x="210" y="56" width="240" height="58" rx="6"/>
+<text class="th" x="330" y="82" text-anchor="middle">W0</text>
+<text class="ts" x="330" y="102" text-anchor="middle">d × k 行列（要素数 d·k）</text>
+<polyline class="g" points="450,85 560,85 560,138" marker-end="url(#ag)"/>
+<rect class="new" x="160" y="206" width="130" height="58" rx="6"/>
+<text class="th" x="225" y="232" text-anchor="middle">A</text>
+<text class="ts" x="225" y="252" text-anchor="middle">r × k 行列</text>
+<line class="r" x1="290" y1="235" x2="366" y2="235" marker-end="url(#ar)"/>
+<text class="tr" x="328" y="225" text-anchor="middle">r 次元</text>
+<rect class="new" x="370" y="206" width="130" height="58" rx="6"/>
+<text class="th" x="435" y="232" text-anchor="middle">B</text>
+<text class="ts" x="435" y="252" text-anchor="middle">d × r 行列</text>
+<polyline class="r" points="500,235 560,235 560,182" marker-end="url(#ar)"/>
+<text class="tr" x="568" y="218">× α/r</text>
+<circle cx="560" cy="160" r="18" fill="#FFFFFF" stroke="#888780"/><text class="th" x="560" y="166" text-anchor="middle">+</text>
+<line class="g" x1="578" y1="160" x2="602" y2="160" marker-end="url(#ag)"/>
+<rect class="box" x="606" y="138" width="60" height="44" rx="6"/><text class="th" x="636" y="165" text-anchor="middle">h</text>
+<text class="ts" x="636" y="200" text-anchor="middle">d 次元</text>
+<text class="t" x="20" y="296">h = W0 x + (α/r) B A x。途中で r 次元に絞るので、変化分 (α/r) B A のランクは r 以下。</text>
+<text class="ts" x="20" y="314">B は 0 で初期化するので、学習の開始時は ΔW = 0 で、出力は元のモデルと同じ。</text>
+</svg>

@@ -30,7 +30,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 ## 第3部 LLM の学習と調整
 
 10. 次トークン予測
-11. Fine-tuning
+11. [Fine-tuning SFT、LoRA、RLHF](09-fine-tuning.html)
 12. [QLoRA 4 bit に量子化したモデルの上で LoRA を学習する](09-2-qlora.html)
 13. 蒸留と DPO
 {: start="10"}

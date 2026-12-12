@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img"><title>RLHF の3つの工程: SFT、報酬モデルの学習、強化学習</title><defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:14px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.new{fill:#FAECE7;stroke:#993C1D}.g{stroke:#0F6E56;stroke-width:2;fill:none}.r{stroke:#993C1D;stroke-width:2;fill:none}.tg{font-size:12px;fill:#0F6E56}.tr{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="400" fill="#FFFFFF"/>
+<text class="th" x="20" y="30">1. SFT</text>
+<rect class="box" x="20" y="44" width="200" height="44" rx="6"/><text class="t" x="120" y="71" text-anchor="middle">質問と、人が書いた手本の回答</text>
+<line class="g" x1="222" y1="66" x2="286" y2="66" marker-end="url(#ag)"/>
+<rect class="box" x="290" y="44" width="200" height="44" rx="6"/><text class="t" x="390" y="71" text-anchor="middle">交差エントロピーで学習</text>
+<line class="g" x1="492" y1="66" x2="556" y2="66" marker-end="url(#ag)"/>
+<rect class="box" x="560" y="44" width="100" height="44" rx="6"/><text class="th" x="610" y="71" text-anchor="middle">π_SFT</text>
+<text class="th" x="20" y="130">2. 報酬モデルの学習</text>
+<rect class="box" x="20" y="144" width="200" height="44" rx="6"/><text class="t" x="120" y="171" text-anchor="middle">同じ質問への複数の回答</text>
+<line class="g" x1="222" y1="166" x2="286" y2="166" marker-end="url(#ag)"/>
+<rect class="box" x="290" y="144" width="200" height="44" rx="6"/><text class="t" x="390" y="171" text-anchor="middle">人が順位を付ける</text>
+<line class="g" x1="492" y1="166" x2="556" y2="166" marker-end="url(#ag)"/>
+<rect class="box" x="560" y="144" width="100" height="44" rx="6"/><text class="th" x="610" y="171" text-anchor="middle">R</text>
+<text class="ts" x="560" y="206">報酬モデル</text>
+<text class="th" x="20" y="240">3. 強化学習（この工程で更新するのは π_θ だけ）</text>
+<rect class="box" x="20" y="262" width="90" height="44" rx="6"/><text class="t" x="65" y="289" text-anchor="middle">質問 x</text>
+<line class="g" x1="112" y1="284" x2="156" y2="284" marker-end="url(#ag)"/>
+<rect class="new" x="160" y="262" width="130" height="44" rx="6"/><text class="th" x="225" y="282" text-anchor="middle">π_θ</text><text class="ts" x="225" y="299" text-anchor="middle">初期値は π_SFT</text>
+<line class="g" x1="292" y1="284" x2="346" y2="284" marker-end="url(#ag)"/>
+<text class="tg" x="319" y="274" text-anchor="middle">生成</text>
+<rect class="box" x="350" y="262" width="90" height="44" rx="6"/><text class="t" x="395" y="289" text-anchor="middle">回答 y</text>
+<line class="g" x1="442" y1="284" x2="486" y2="284" marker-end="url(#ag)"/>
+<rect class="box" x="490" y="262" width="90" height="44" rx="6"/><text class="th" x="535" y="282" text-anchor="middle">R</text><text class="ts" x="535" y="299" text-anchor="middle">固定</text>
+<line class="g" x1="582" y1="284" x2="606" y2="284" marker-end="url(#ag)"/>
+<rect class="box" x="610" y="262" width="56" height="44" rx="6"/><text class="t" x="638" y="289" text-anchor="middle">報酬 r</text>
+<polyline class="r" points="638,308 638,350 225,350 225,310" marker-end="url(#ar)"/>
+<text class="tr" x="432" y="342" text-anchor="middle">r が大きかった回答 y の確率を上げる向きに θ を更新</text>
+<text class="ts" x="20" y="384">報酬には、π_θ が π_SFT から離れた分だけ減点する項（KL ペナルティ）を加える。</text>
+</svg>
