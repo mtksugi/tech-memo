@@ -15,7 +15,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 
 1. [ニューラルネットの基礎 パーセプトロンと誤差逆伝播](01-neural-network-basics.html)
 2. [Softmax と交差エントロピー](01-2-softmax-cross-entropy.html)
-3. CNN
+3. [CNN 畳み込みニューラルネットワーク](02-cnn.html)
 4. [ResNet 残差接続と Batch Normalization](02-2-resnet.html)
 
 ## 第2部 系列モデルから Transformer へ
