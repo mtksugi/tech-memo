@@ -118,4 +118,7 @@ These are my personal technical memos, which I add whenever I notice something u
 ### QRコード
 - [QRコードの仕組み 全体像と構造](qr/overview.html)
 
+### LLM
+- [LLM 勉強ノート（ニューラルネットの基礎から Transformer、学習手法、応用まで）](llm/index.html)
+
 ---
