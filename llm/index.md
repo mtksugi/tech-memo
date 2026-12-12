@@ -37,7 +37,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 
 ## 第4部 応用と発展
 
-14. RAG
+14. [RAG 検索で補う生成](11-rag.html)
 15. MoE / Reasoning
 16. [長文モデル設計 文脈長と、実際に使える長さ](13-long-context.html)
 17. [マルチモーダル学習 ViT・CLIP と、画像を LLM に入れる仕組み](14-multimodal.html)

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" role="img"><title>埋め込みモデルが文を1本のベクトルにする流れ</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:14px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.gbox{fill:#E3F1EC;stroke:#0F6E56}.ar{stroke:#5F5E5A;stroke-width:1.8;fill:none}</style>
+<rect width="680" height="230" fill="#FFFFFF"/>
+<text class="th" x="20" y="28">文 → 1本のベクトル</text>
+<rect class="box" x="20" y="56" width="100" height="56" rx="6"/><text class="t" x="70" y="89" text-anchor="middle">入力の文</text>
+<rect class="box" x="150" y="56" width="100" height="56" rx="6"/><text class="t" x="200" y="89" text-anchor="middle">トークン化</text>
+<rect class="box" x="280" y="56" width="110" height="56" rx="6"/><text class="t" x="335" y="80" text-anchor="middle">埋め込み行列 E</text><text class="t" x="335" y="99" text-anchor="middle">＋ 位置の情報</text>
+<rect class="box" x="420" y="56" width="110" height="56" rx="6"/><text class="t" x="475" y="80" text-anchor="middle">Transformer</text><text class="t" x="475" y="99" text-anchor="middle">の層（複数）</text>
+<rect class="gbox" x="560" y="56" width="100" height="56" rx="6"/><text class="t" x="610" y="89" text-anchor="middle">プーリング</text>
+<line class="ar" x1="122" y1="84" x2="146" y2="84" marker-end="url(#a)"/>
+<line class="ar" x1="252" y1="84" x2="276" y2="84" marker-end="url(#a)"/>
+<line class="ar" x1="392" y1="84" x2="416" y2="84" marker-end="url(#a)"/>
+<line class="ar" x1="532" y1="84" x2="556" y2="84" marker-end="url(#a)"/>
+<text class="ts" x="200" y="134" text-anchor="middle">トークン ID の列</text>
+<text class="ts" x="335" y="134" text-anchor="middle">トークンごとの</text><text class="ts" x="335" y="151" text-anchor="middle">ベクトル（文脈なし）</text>
+<text class="ts" x="475" y="134" text-anchor="middle">トークンごとの</text><text class="ts" x="475" y="151" text-anchor="middle">ベクトル（文脈あり）</text>
+<text class="ts" x="610" y="134" text-anchor="middle">文全体で</text><text class="ts" x="610" y="151" text-anchor="middle">1本のベクトル</text>
+<text class="ts" x="20" y="192">プーリングは、平均をとる・先頭の特別なトークンを使う・最後のトークンを使う、などの方法がある。</text>
+<text class="ts" x="20" y="210">生成用の LLM と違い、語彙の上の確率（次のトークンの予測）は出力しない。</text>
+</svg>
