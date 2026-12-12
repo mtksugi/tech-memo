@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img"><title>通常の FFN と MoE 層の比較</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.tg{font-size:12px;fill:#0F6E56}.box{fill:#F1EFE8;stroke:#888780}.sel{fill:#E1F5EE;stroke:#0F6E56;stroke-width:2}.off{fill:#FFFFFF;stroke:#B4B2A9;stroke-dasharray:4 3}.ln{stroke:#5F5E5A;stroke-width:1.5;fill:none}.lg{stroke:#0F6E56;stroke-width:2;fill:none}.ld{stroke:#B4B2A9;stroke-width:1.5;fill:none;stroke-dasharray:4 3}</style>
+<rect width="680" height="430" fill="#FFFFFF"/>
+<text class="th" x="125" y="28" text-anchor="middle">通常（Dense）</text>
+<text class="th" x="475" y="28" text-anchor="middle">MoE</text>
+<line x1="250" y1="14" x2="250" y2="402" stroke="#D3D1C7"/>
+<!-- dense -->
+<rect class="box" x="50" y="50" width="150" height="40" rx="6"/><text class="t" x="125" y="75" text-anchor="middle">Self-Attention</text>
+<line class="ln" x1="125" y1="90" x2="125" y2="216" marker-end="url(#a)"/>
+<text class="ts" x="133" y="150">x（トークンごと）</text>
+<rect class="sel" x="50" y="220" width="150" height="44" rx="6"/><text class="t" x="125" y="247" text-anchor="middle">FFN（1個）</text>
+<line class="ln" x1="125" y1="264" x2="125" y2="376" marker-end="url(#a)"/>
+<text class="t" x="125" y="396" text-anchor="middle">y = FFN(x)</text>
+<!-- moe -->
+<rect class="box" x="400" y="50" width="150" height="40" rx="6"/><text class="t" x="475" y="75" text-anchor="middle">Self-Attention</text>
+<line class="ln" x1="475" y1="90" x2="475" y2="200"/>
+<text class="ts" x="483" y="112">x（トークンごと）</text>
+<line class="ln" x1="475" y1="140" x2="394" y2="140" marker-end="url(#a)"/>
+<rect class="box" x="270" y="120" width="120" height="40" rx="6"/><text class="t" x="330" y="145" text-anchor="middle">Router</text>
+<text class="ts" x="270" y="178">スコア W_r x の上位 k 個を</text>
+<text class="ts" x="270" y="194">選ぶ（図は k = 2）</text>
+<line class="ln" x1="310" y1="200" x2="610" y2="200"/>
+<line class="lg" x1="310" y1="200" x2="310" y2="216" marker-end="url(#ag)"/>
+<line class="lg" x1="400" y1="200" x2="400" y2="216" marker-end="url(#ag)"/>
+<line class="ld" x1="520" y1="200" x2="520" y2="220"/>
+<line class="ld" x1="610" y1="200" x2="610" y2="220"/>
+<rect class="sel" x="270" y="220" width="80" height="44" rx="6"/><text class="t" x="310" y="247" text-anchor="middle">FFN 1</text>
+<rect class="sel" x="360" y="220" width="80" height="44" rx="6"/><text class="t" x="400" y="247" text-anchor="middle">FFN 2</text>
+<rect class="off" x="480" y="220" width="80" height="44" rx="6"/><text class="ts" x="520" y="247" text-anchor="middle">FFN 3</text>
+<rect class="off" x="570" y="220" width="80" height="44" rx="6"/><text class="ts" x="610" y="247" text-anchor="middle">FFN 4</text>
+<text class="tg" x="310" y="282" text-anchor="middle">g1 = 0.57</text>
+<text class="tg" x="400" y="282" text-anchor="middle">g2 = 0.43</text>
+<text class="ts" x="565" y="282" text-anchor="middle">選ばれない Expert は計算しない</text>
+<line class="lg" x1="310" y1="290" x2="310" y2="316" marker-end="url(#ag)"/>
+<line class="lg" x1="400" y1="290" x2="400" y2="316" marker-end="url(#ag)"/>
+<rect class="box" x="270" y="320" width="380" height="40" rx="6"/><text class="t" x="460" y="345" text-anchor="middle">重み付きの和</text>
+<line class="ln" x1="460" y1="360" x2="460" y2="376" marker-end="url(#a)"/>
+<text class="t" x="460" y="396" text-anchor="middle">y = g1·FFN1(x) + g2·FFN2(x)</text>
+<text class="ts" x="20" y="420">残差接続と LayerNorm は省略。Expert は全部で E 個（図は 4 個）あり、重みはそれぞれ別。</text>
+</svg>
