@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img"><title>等間隔の 4 bit と NF4 の表現値の並び</title><style>text{font-family:sans-serif}.th{font-size:14px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.ax{stroke:#888780;stroke-width:1.5}.tu{stroke:#5F5E5A;stroke-width:2}.tn{stroke:#0F6E56;stroke-width:2.5}.tz{stroke:#993C1D;stroke-width:2.5}</style>
+<rect width="680" height="250" fill="#FFFFFF"/>
+<text class="th" x="20" y="36">等間隔の 4 bit（k/7、k = −7 … 7 の 15 個）</text>
+<line class="ax" x1="50.0" y1="70" x2="630.0" y2="70"/>
+<line class="tu" x1="70.0" y1="56" x2="70.0" y2="84"/>
+<line class="tu" x1="108.6" y1="56" x2="108.6" y2="84"/>
+<line class="tu" x1="147.1" y1="56" x2="147.1" y2="84"/>
+<line class="tu" x1="185.7" y1="56" x2="185.7" y2="84"/>
+<line class="tu" x1="224.3" y1="56" x2="224.3" y2="84"/>
+<line class="tu" x1="262.9" y1="56" x2="262.9" y2="84"/>
+<line class="tu" x1="301.4" y1="56" x2="301.4" y2="84"/>
+<line class="tu" x1="340.0" y1="56" x2="340.0" y2="84"/>
+<line class="tu" x1="378.6" y1="56" x2="378.6" y2="84"/>
+<line class="tu" x1="417.1" y1="56" x2="417.1" y2="84"/>
+<line class="tu" x1="455.7" y1="56" x2="455.7" y2="84"/>
+<line class="tu" x1="494.3" y1="56" x2="494.3" y2="84"/>
+<line class="tu" x1="532.9" y1="56" x2="532.9" y2="84"/>
+<line class="tu" x1="571.4" y1="56" x2="571.4" y2="84"/>
+<line class="tu" x1="610.0" y1="56" x2="610.0" y2="84"/>
+<text class="ts" x="70.0" y="102" text-anchor="middle">−1</text>
+<text class="ts" x="340.0" y="102" text-anchor="middle">0</text>
+<text class="ts" x="610.0" y="102" text-anchor="middle">1</text>
+<text class="th" x="20" y="136">NF4（16 個。0 の近くが細かく、両端が粗い）</text>
+<line class="ax" x1="50.0" y1="170" x2="630.0" y2="170"/>
+<line class="tn" x1="70.0" y1="156" x2="70.0" y2="184"/>
+<line class="tn" x1="152.0" y1="156" x2="152.0" y2="184"/>
+<line class="tn" x1="198.2" y1="156" x2="198.2" y2="184"/>
+<line class="tn" x1="233.4" y1="156" x2="233.4" y2="184"/>
+<line class="tn" x1="263.2" y1="156" x2="263.2" y2="184"/>
+<line class="tn" x1="290.1" y1="156" x2="290.1" y2="184"/>
+<line class="tn" x1="315.4" y1="156" x2="315.4" y2="184"/>
+<line class="tz" x1="340.0" y1="156" x2="340.0" y2="184"/>
+<line class="tn" x1="361.5" y1="156" x2="361.5" y2="184"/>
+<line class="tn" x1="383.5" y1="156" x2="383.5" y2="184"/>
+<line class="tn" x1="406.5" y1="156" x2="406.5" y2="184"/>
+<line class="tn" x1="431.2" y1="156" x2="431.2" y2="184"/>
+<line class="tn" x1="459.0" y1="156" x2="459.0" y2="184"/>
+<line class="tn" x1="491.9" y1="156" x2="491.9" y2="184"/>
+<line class="tn" x1="535.2" y1="156" x2="535.2" y2="184"/>
+<line class="tn" x1="610.0" y1="156" x2="610.0" y2="184"/>
+<text class="ts" x="70.0" y="202" text-anchor="middle">−1</text>
+<text class="ts" x="340.0" y="202" text-anchor="middle">0</text>
+<text class="ts" x="610.0" y="202" text-anchor="middle">1</text>
+<text class="ts" x="20" y="236">縦線が表現できる値。ブロック内の重みをスケール（絶対値の最大）で割って −1 〜 1 に収め、一番近い線に丸める。</text>
+</svg>

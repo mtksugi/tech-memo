@@ -31,7 +31,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 
 10. 次トークン予測
 11. Fine-tuning
-12. QLoRA
+12. [QLoRA 4 bit に量子化したモデルの上で LoRA を学習する](09-2-qlora.html)
 13. 蒸留と DPO
 {: start="10"}
 

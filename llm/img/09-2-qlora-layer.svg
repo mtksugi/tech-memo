@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img"><title>QLoRA の 1 層 保存は 4 bit、計算は 16 bit、学習するのは A と B だけ</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.box{fill:#F1EFE8;stroke:#888780}.tr{fill:#FAECE7;stroke:#993C1D}.st{fill:#FFFFFF;stroke:#888780;stroke-dasharray:5 3}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.bw{stroke:#993C1D;stroke-width:2;fill:none}.gw{stroke:#5F5E5A;stroke-width:1.5;fill:none}.tf{font-size:12px;fill:#0F6E56}.tb{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="360" fill="#FFFFFF"/>
+<rect class="st" x="170" y="16" width="280" height="40" rx="6"/><text class="th" x="310" y="41" text-anchor="middle">4 bit の番号 + スケール</text>
+<text class="ts" x="460" y="41">GPU に置く形（保存）</text>
+<line class="gw" x1="310" y1="58" x2="310" y2="92" marker-end="url(#ag)"/><text class="ts" x="320" y="80">計算のたびに 16 bit へ復元</text>
+<rect class="box" x="230" y="96" width="160" height="44" rx="6"/><text class="th" x="310" y="123" text-anchor="middle">Ŵ（凍結）</text>
+<rect class="box" x="20" y="150" width="60" height="44" rx="6"/><text class="th" x="50" y="177" text-anchor="middle">x</text>
+<rect class="tr" x="190" y="204" width="90" height="44" rx="6"/><text class="th" x="235" y="231" text-anchor="middle">A</text>
+<rect class="tr" x="340" y="204" width="90" height="44" rx="6"/><text class="th" x="385" y="231" text-anchor="middle">B</text>
+<text class="tb" x="310" y="198" text-anchor="middle">学習する（16 bit）</text>
+<circle cx="530" cy="172" r="16" fill="#FFFFFF" stroke="#888780"/><text class="th" x="530" y="177" text-anchor="middle">+</text>
+<rect class="box" x="600" y="150" width="60" height="44" rx="6"/><text class="th" x="630" y="177" text-anchor="middle">h</text>
+<path class="fw" d="M82,172 L130,172 L130,118 L226,118" marker-end="url(#af)"/>
+<path class="fw" d="M130,172 L130,226 L186,226" marker-end="url(#af)"/>
+<line class="fw" x1="282" y1="226" x2="336" y2="226" marker-end="url(#af)"/>
+<path class="fw" d="M392,118 L530,118 L530,152" marker-end="url(#af)"/><text class="tf" x="460" y="110" text-anchor="middle">Ŵ x</text>
+<path class="fw" d="M432,226 L530,226 L530,192" marker-end="url(#af)"/><text class="tf" x="482" y="244" text-anchor="middle">(α/r) B A x</text>
+<line class="fw" x1="548" y1="172" x2="596" y2="172" marker-end="url(#af)"/>
+<path class="bw" d="M630,196 L630,290 L235,290 L235,252" marker-end="url(#ab)"/>
+<line class="bw" x1="385" y1="290" x2="385" y2="252" marker-end="url(#ab)"/>
+<text class="tb" x="245" y="282">∂E/∂A</text><text class="tb" x="395" y="282">∂E/∂B</text>
+<text class="tb" x="520" y="282" text-anchor="middle">δ = ∂E/∂h</text>
+<text class="ts" x="20" y="322">緑が順伝播、赤が逆伝播。勾配を求めて更新するのは A と B だけで、Ŵ は更新しない。</text>
+<text class="ts" x="20" y="342">前の層へ伝える ∂E/∂x の計算には Ŵ も使う（誤差は凍結した層を通り抜ける）。</text>
+</svg>
