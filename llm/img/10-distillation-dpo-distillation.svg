@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img"><title>蒸留で教師と生徒の何を合わせるか 生成した文章、出力の確率分布、内部の表現の3通り</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.lay{fill:#FFFFFF;stroke:#888780}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.tf{font-size:12px;fill:#0F6E56}</style>
+<rect width="680" height="350" fill="#FFFFFF"/>
+<text class="th" x="110" y="26" text-anchor="middle">教師（大きいモデル）</text>
+<text class="th" x="570" y="26" text-anchor="middle">生徒（小さいモデル）</text>
+<rect class="box" x="20" y="40" width="180" height="250" rx="8"/>
+<rect class="box" x="500" y="60" width="140" height="230" rx="8"/>
+<rect class="lay" x="36" y="56" width="148" height="40" rx="5"/><text class="t" x="110" y="81" text-anchor="middle">生成した文章</text>
+<rect class="lay" x="36" y="136" width="148" height="40" rx="5"/><text class="t" x="110" y="155" text-anchor="middle">出力の確率分布</text><text class="ts" x="110" y="170" text-anchor="middle">（ロジット）</text>
+<rect class="lay" x="36" y="226" width="148" height="48" rx="5"/><text class="t" x="110" y="247" text-anchor="middle">中間層の表現</text><text class="t" x="110" y="264" text-anchor="middle">注意の重み</text>
+<rect class="lay" x="512" y="76" width="116" height="40" rx="5"/><text class="t" x="570" y="101" text-anchor="middle">文章の確率</text>
+<rect class="lay" x="512" y="136" width="116" height="40" rx="5"/><text class="t" x="570" y="155" text-anchor="middle">出力の確率分布</text><text class="ts" x="570" y="170" text-anchor="middle">（ロジット）</text>
+<rect class="lay" x="512" y="226" width="116" height="48" rx="5"/><text class="t" x="570" y="247" text-anchor="middle">中間層の表現</text><text class="t" x="570" y="264" text-anchor="middle">注意の重み</text>
+<line class="fw" x1="188" y1="76" x2="506" y2="94" marker-end="url(#a)"/>
+<text class="tf" x="350" y="62" text-anchor="middle">手本の文章として学習する（SFT と同じ）</text>
+<text class="ts" x="350" y="108" text-anchor="middle">必要なもの: 教師が出力した文章だけ</text>
+<line class="fw" x1="188" y1="156" x2="506" y2="156" marker-end="url(#a)"/>
+<text class="tf" x="350" y="146" text-anchor="middle">温度 T でやわらげた分布どうしの KL を小さくする</text>
+<text class="ts" x="350" y="176" text-anchor="middle">必要なもの: 教師のロジット（全トークンの確率）</text>
+<line class="fw" x1="188" y1="250" x2="506" y2="250" marker-end="url(#a)"/>
+<text class="tf" x="350" y="240" text-anchor="middle">層ごとの値の差（二乗誤差など）を小さくする</text>
+<text class="ts" x="350" y="270" text-anchor="middle">必要なもの: 教師の内部の値、層の対応付け</text>
+<text class="ts" x="20" y="318">上ほど教師について必要な情報が少ない。いちばん上は、API 越しにしか使えないモデルや、</text>
+<text class="ts" x="20" y="336">構造やトークナイザが違うモデルが教師でも成り立つ。</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380" role="img"><title>RLHF と DPO の手順の比較 RLHF は報酬モデルと強化学習の2段階、DPO は比較データから直接学習する</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.bw{stroke:#993C1D;stroke-width:2;fill:none}.tf{font-size:12px;fill:#0F6E56}.tb{font-size:12px;fill:#993C1D}.loop{fill:#FAECE7;stroke:#993C1D}</style>
+<rect width="680" height="380" fill="#FFFFFF"/>
+<text class="th" x="20" y="28">RLHF（報酬モデル + 強化学習）</text>
+<rect class="box" x="20" y="48" width="120" height="56" rx="6"/><text class="t" x="80" y="71" text-anchor="middle">比較データ</text><text class="ts" x="80" y="90" text-anchor="middle">(x, y_w, y_l)</text>
+<rect class="box" x="196" y="48" width="120" height="56" rx="6"/><text class="t" x="256" y="71" text-anchor="middle">報酬モデル</text><text class="ts" x="256" y="90" text-anchor="middle">r(x, y) を学習</text>
+<line class="fw" x1="142" y1="76" x2="192" y2="76" marker-end="url(#af)"/>
+<rect class="loop" x="372" y="40" width="288" height="150" rx="8"/>
+<text class="tb" x="516" y="58" text-anchor="middle">強化学習（PPO）。この輪を何度も回す</text>
+<rect class="box" x="388" y="70" width="112" height="44" rx="6"/><text class="t" x="444" y="89" text-anchor="middle">方策が回答を</text><text class="t" x="444" y="106" text-anchor="middle">サンプリング</text>
+<rect class="box" x="536" y="70" width="108" height="44" rx="6"/><text class="t" x="590" y="89" text-anchor="middle">報酬モデルが</text><text class="t" x="590" y="106" text-anchor="middle">採点</text>
+<rect class="box" x="444" y="136" width="144" height="40" rx="6"/><text class="t" x="516" y="153" text-anchor="middle">報酬 − β × KL が</text><text class="t" x="516" y="169" text-anchor="middle">増える向きに更新</text>
+<line class="bw" x1="502" y1="92" x2="532" y2="92" marker-end="url(#ab)"/>
+<path class="bw" d="M616,116 L616,156 L592,156" marker-end="url(#ab)"/>
+<path class="bw" d="M442,156 L420,156 L420,118" marker-end="url(#ab)"/>
+<path class="fw" d="M256,106 L256,128 L352,128 L352,92 L368,92" marker-end="url(#af)"/>
+<text class="ts" x="20" y="134">方策の初期値と、KL の相手は</text><text class="ts" x="20" y="152">SFT 済みのモデル（参照方策）</text>
+<line x1="20" y1="212" x2="660" y2="212" stroke="#D3D1C7"/>
+<text class="th" x="20" y="244">DPO（比較データから直接学習）</text>
+<rect class="box" x="20" y="264" width="120" height="56" rx="6"/><text class="t" x="80" y="287" text-anchor="middle">比較データ</text><text class="ts" x="80" y="306" text-anchor="middle">(x, y_w, y_l)</text>
+<rect class="box" x="196" y="258" width="290" height="68" rx="6"/><text class="t" x="341" y="280" text-anchor="middle">y_w と y_l の対数確率を、学習中の方策と</text><text class="t" x="341" y="298" text-anchor="middle">参照方策の両方で計算し、DPO の損失を下げる</text><text class="ts" x="341" y="316" text-anchor="middle">ふつうの教師あり学習と同じ勾配降下法</text>
+<rect class="box" x="542" y="264" width="118" height="56" rx="6"/><text class="t" x="601" y="287" text-anchor="middle">調整後の</text><text class="t" x="601" y="306" text-anchor="middle">モデル</text>
+<line class="fw" x1="142" y1="292" x2="192" y2="292" marker-end="url(#af)"/>
+<line class="fw" x1="488" y1="292" x2="538" y2="292" marker-end="url(#af)"/>
+<text class="ts" x="20" y="350">DPO には、別に学習する報酬モデルも、学習中のサンプリングもない。</text>
+<text class="ts" x="20" y="368">使う比較データと、参照方策から離れすぎないようにする係数 β は、RLHF と共通である。</text>
+</svg>
