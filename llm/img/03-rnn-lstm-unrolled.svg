@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img"><title>RNN を時刻の方向に展開した図</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.box{fill:#F1EFE8;stroke:#888780}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.bw{stroke:#993C1D;stroke-width:2;fill:none}.tf{font-size:12px;fill:#0F6E56}.tb{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="350" fill="#FFFFFF"/>
+<text class="tf" x="20" y="24">順伝播（緑）: 同じ重み W_xh, W_hh, W_hy を、どの時刻でも使う</text>
+<text class="tb" x="20" y="44">逆伝播（赤）: δ を未来から過去へ戻す。1時刻戻るたびに W_hh の転置と φ′ が掛かる</text>
+<rect class="box" x="130" y="64" width="80" height="40" rx="6"/><text class="th" x="170" y="89" text-anchor="middle">y(t−1)</text>
+<rect class="box" x="300" y="64" width="80" height="40" rx="6"/><text class="th" x="340" y="89" text-anchor="middle">y(t)</text>
+<rect class="box" x="470" y="64" width="80" height="40" rx="6"/><text class="th" x="510" y="89" text-anchor="middle">y(t+1)</text>
+<rect class="box" x="130" y="150" width="80" height="44" rx="6"/><text class="th" x="170" y="177" text-anchor="middle">h(t−1)</text>
+<rect class="box" x="300" y="150" width="80" height="44" rx="6"/><text class="th" x="340" y="177" text-anchor="middle">h(t)</text>
+<rect class="box" x="470" y="150" width="80" height="44" rx="6"/><text class="th" x="510" y="177" text-anchor="middle">h(t+1)</text>
+<rect class="box" x="130" y="246" width="80" height="40" rx="6"/><text class="th" x="170" y="271" text-anchor="middle">x(t−1)</text>
+<rect class="box" x="300" y="246" width="80" height="40" rx="6"/><text class="th" x="340" y="271" text-anchor="middle">x(t)</text>
+<rect class="box" x="470" y="246" width="80" height="40" rx="6"/><text class="th" x="510" y="271" text-anchor="middle">x(t+1)</text>
+<line class="fw" x1="170" y1="244" x2="170" y2="198" marker-end="url(#af)"/><text class="tf" x="178" y="226">W_xh</text>
+<line class="fw" x1="340" y1="244" x2="340" y2="198" marker-end="url(#af)"/><text class="tf" x="348" y="226">W_xh</text>
+<line class="fw" x1="510" y1="244" x2="510" y2="198" marker-end="url(#af)"/><text class="tf" x="518" y="226">W_xh</text>
+<line class="fw" x1="170" y1="148" x2="170" y2="108" marker-end="url(#af)"/><text class="tf" x="178" y="132">W_hy</text>
+<line class="fw" x1="340" y1="148" x2="340" y2="108" marker-end="url(#af)"/><text class="tf" x="348" y="132">W_hy</text>
+<line class="fw" x1="510" y1="148" x2="510" y2="108" marker-end="url(#af)"/><text class="tf" x="518" y="132">W_hy</text>
+<line class="fw" x1="50" y1="163" x2="126" y2="163" marker-end="url(#af)"/>
+<line class="fw" x1="212" y1="163" x2="296" y2="163" marker-end="url(#af)"/><text class="tf" x="254" y="155" text-anchor="middle">W_hh</text>
+<line class="fw" x1="382" y1="163" x2="466" y2="163" marker-end="url(#af)"/><text class="tf" x="424" y="155" text-anchor="middle">W_hh</text>
+<line class="fw" x1="552" y1="163" x2="628" y2="163" marker-end="url(#af)"/>
+<line class="bw" x1="126" y1="181" x2="54" y2="181" marker-end="url(#ab)"/>
+<line class="bw" x1="296" y1="181" x2="216" y2="181" marker-end="url(#ab)"/><text class="tb" x="254" y="208" text-anchor="middle">W_hh の転置, φ′</text>
+<line class="bw" x1="466" y1="181" x2="386" y2="181" marker-end="url(#ab)"/><text class="tb" x="424" y="208" text-anchor="middle">W_hh の転置, φ′</text>
+<line class="bw" x1="628" y1="181" x2="556" y2="181" marker-end="url(#ab)"/>
+<text class="ts" x="40" y="89">出力</text><text class="ts" x="20" y="150">隠れ状態</text><text class="ts" x="40" y="271">入力</text>
+<text class="ts" x="20" y="318">箱は時刻ごとに別々に描いてあるが、重みは1組だけ。</text>
+<text class="ts" x="20" y="338">各時刻の δ(t) と h(t−1) の積を全時刻で足したものが、W_hh の勾配になる。</text>
+</svg>
