@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" width="720" height="580" role="img"><title>Transformer の Encoder 1層と Decoder 1層の構成</title><defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2C2C2A"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.att{fill:#E1F5EE;stroke:#0F6E56}.fw{stroke:#2C2C2A;stroke-width:1.5;fill:none}.rs{stroke:#993C1D;stroke-width:2;fill:none}.ed{stroke:#0F6E56;stroke-width:2;fill:none}.tr{font-size:12px;fill:#993C1D}.tg{font-size:12px;fill:#0F6E56}</style>
+<rect width="720" height="580" fill="#FFFFFF"/>
+<text class="th" x="180" y="28" text-anchor="middle">Encoder の1層</text>
+<text class="th" x="530" y="28" text-anchor="middle">Decoder の1層</text>
+<text class="ts" x="180" y="46" text-anchor="middle">下から上へ進む。これを N 層重ねる</text>
+<text class="ts" x="530" y="46" text-anchor="middle">下から上へ進む。これを N 層重ねる</text>
+
+<!-- Encoder -->
+<text class="t" x="180" y="520" text-anchor="middle">入力 X（1層目は埋め込み＋位置）</text>
+<line class="fw" x1="180" y1="502" x2="180" y2="453" marker-end="url(#ak)"/>
+<rect class="att" x="80" y="410" width="200" height="40" rx="6"/><text class="t" x="180" y="435" text-anchor="middle">Self-Attention</text>
+<line class="fw" x1="180" y1="410" x2="180" y2="383" marker-end="url(#ak)"/>
+<rect class="box" x="80" y="350" width="200" height="30" rx="6"/><text class="t" x="180" y="370" text-anchor="middle">足す → LayerNorm</text>
+<line class="fw" x1="180" y1="350" x2="180" y2="303" marker-end="url(#ak)"/>
+<rect class="box" x="80" y="260" width="200" height="40" rx="6"/><text class="t" x="180" y="285" text-anchor="middle">FFN（2層の全結合）</text>
+<line class="fw" x1="180" y1="260" x2="180" y2="233" marker-end="url(#ak)"/>
+<rect class="box" x="80" y="200" width="200" height="30" rx="6"/><text class="t" x="180" y="220" text-anchor="middle">足す → LayerNorm</text>
+<!-- encoder residuals -->
+<path class="rs" d="M180,480 L55,480 L55,365 L77,365" marker-end="url(#ar)"/>
+<path class="rs" d="M180,326 L55,326 L55,215 L77,215" marker-end="url(#ar)"/>
+<!-- encoder output to cross attention -->
+<path class="ed" d="M180,200 L180,150 L350,150 L350,320 L417,320" marker-end="url(#ag)"/>
+<text class="tg" x="265" y="140" text-anchor="middle">最後の層の出力</text>
+<text class="tg" x="384" y="312" text-anchor="middle">K, V</text>
+
+<!-- Decoder -->
+<text class="t" x="530" y="520" text-anchor="middle">入力 Y（出力側の系列を右に1つずらしたもの）</text>
+<line class="fw" x1="530" y1="502" x2="530" y2="473" marker-end="url(#ak)"/>
+<rect class="att" x="420" y="430" width="220" height="40" rx="6"/><text class="t" x="530" y="455" text-anchor="middle">マスク付き Self-Attention</text>
+<line class="fw" x1="530" y1="430" x2="530" y2="403" marker-end="url(#ak)"/>
+<rect class="box" x="420" y="372" width="220" height="28" rx="6"/><text class="t" x="530" y="391" text-anchor="middle">足す → LayerNorm</text>
+<line class="fw" x1="530" y1="372" x2="530" y2="343" marker-end="url(#ak)"/>
+<rect class="att" x="420" y="300" width="220" height="40" rx="6"/><text class="t" x="530" y="325" text-anchor="middle">Cross-Attention</text>
+<text class="ts" x="522" y="362" text-anchor="end">Q</text>
+<line class="fw" x1="530" y1="300" x2="530" y2="273" marker-end="url(#ak)"/>
+<rect class="box" x="420" y="242" width="220" height="28" rx="6"/><text class="t" x="530" y="261" text-anchor="middle">足す → LayerNorm</text>
+<line class="fw" x1="530" y1="242" x2="530" y2="213" marker-end="url(#ak)"/>
+<rect class="box" x="420" y="170" width="220" height="40" rx="6"/><text class="t" x="530" y="195" text-anchor="middle">FFN（2層の全結合）</text>
+<line class="fw" x1="530" y1="170" x2="530" y2="143" marker-end="url(#ak)"/>
+<rect class="box" x="420" y="112" width="220" height="28" rx="6"/><text class="t" x="530" y="131" text-anchor="middle">足す → LayerNorm</text>
+<line class="fw" x1="530" y1="112" x2="530" y2="84" marker-end="url(#ak)"/>
+<text class="t" x="530" y="74" text-anchor="middle">出力（最後の層のあとに線形層と softmax）</text>
+<!-- decoder residuals -->
+<path class="rs" d="M530,488 L668,488 L668,386 L643,386" marker-end="url(#ar)"/>
+<path class="rs" d="M530,358 L668,358 L668,256 L643,256" marker-end="url(#ar)"/>
+<path class="rs" d="M530,228 L668,228 L668,126 L643,126" marker-end="url(#ar)"/>
+
+<line class="rs" x1="40" y1="552" x2="80" y2="552"/><text class="tr" x="88" y="556">残差接続（サブレイヤーの入力を、出力にそのまま足す）</text>
+<line class="ed" x1="420" y1="552" x2="460" y2="552"/><text class="tg" x="468" y="556">Encoder から Decoder への受け渡し</text>
+</svg>
