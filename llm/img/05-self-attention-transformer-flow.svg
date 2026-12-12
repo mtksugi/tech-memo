@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" width="740" height="300" role="img"><title>Self-Attention の計算の流れと行列の形</title><defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:15px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.box{fill:#F1EFE8;stroke:#888780}.hl{fill:#E1F5EE;stroke:#0F6E56}.fw{stroke:#0F6E56;stroke-width:2;fill:none}.tf{font-size:12px;fill:#0F6E56}.ax{stroke:#888780;stroke-width:1;fill:none}.c1{stroke:#0F6E56;stroke-width:2;fill:none}.c2{stroke:#993C1D;stroke-width:2;fill:none;stroke-dasharray:5 3}</style>
+<rect width="740" height="300" fill="#FFFFFF"/>
+<rect class="box" x="20" y="118" width="100" height="54" rx="6"/><text class="th" x="70.0" y="142.0" text-anchor="middle">X</text><text class="ts" x="70.0" y="160.0" text-anchor="middle">n × d_model</text>
+<rect class="box" x="200" y="30" width="100" height="54" rx="6"/><text class="th" x="250.0" y="54.0" text-anchor="middle">Q</text><text class="ts" x="250.0" y="72.0" text-anchor="middle">n × d_k</text>
+<rect class="box" x="200" y="118" width="100" height="54" rx="6"/><text class="th" x="250.0" y="142.0" text-anchor="middle">K</text><text class="ts" x="250.0" y="160.0" text-anchor="middle">n × d_k</text>
+<rect class="box" x="200" y="206" width="100" height="54" rx="6"/><text class="th" x="250.0" y="230.0" text-anchor="middle">V</text><text class="ts" x="250.0" y="248.0" text-anchor="middle">n × d_v</text>
+<line class="fw" x1="122" y1="135" x2="196" y2="62" marker-end="url(#af)"/><text class="tf" x="146" y="88" text-anchor="middle">W_Q</text>
+<line class="fw" x1="122" y1="145" x2="196" y2="145" marker-end="url(#af)"/><text class="tf" x="162" y="138" text-anchor="middle">W_K</text>
+<line class="fw" x1="122" y1="155" x2="196" y2="228" marker-end="url(#af)"/><text class="tf" x="146" y="212" text-anchor="middle">W_V</text>
+<rect class="box" x="370" y="60" width="160" height="54" rx="6"/><text class="th" x="450.0" y="84.0" text-anchor="middle">S = Q Kᵀ / √d_k</text><text class="ts" x="450.0" y="102.0" text-anchor="middle">n × n</text>
+<line class="fw" x1="302" y1="57" x2="366" y2="80" marker-end="url(#af)"/>
+<line class="fw" x1="302" y1="145" x2="366" y2="100" marker-end="url(#af)"/>
+<rect class="hl" x="370" y="150" width="160" height="54" rx="6"/><text class="th" x="450.0" y="174.0" text-anchor="middle">A = softmax(S)</text><text class="ts" x="450.0" y="192.0" text-anchor="middle">n × n、各行の和は 1</text>
+<line class="fw" x1="450" y1="116" x2="450" y2="146" marker-end="url(#af)"/><text class="tf" x="482" y="135" text-anchor="middle">行ごと</text>
+<rect class="box" x="610" y="150" width="110" height="54" rx="6"/><text class="th" x="665.0" y="174.0" text-anchor="middle">Z = A V</text><text class="ts" x="665.0" y="192.0" text-anchor="middle">n × d_v</text>
+<line class="fw" x1="532" y1="177" x2="606" y2="177" marker-end="url(#af)"/>
+<path class="fw" d="M302,240 H665 V208" marker-end="url(#af)"/>
+<text class="ts" x="20" y="288">X の各行が1トークン。学習するのは W_Q、W_K、W_V の3つの行列で、その大きさはトークン数 n によらない。</text>
+</svg>

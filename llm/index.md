@@ -22,7 +22,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 
 5. RNN / LSTM
 6. GRU
-7. Self-Attention と Transformer
+7. [Self-Attention と Transformer](05-self-attention-transformer.html)
 8. [Transformer の Encoder / Decoder ブロック](06-transformer-encoder-decoder.html)
 9. Decoder-only モデルと RoPE
 {: start="5"}
