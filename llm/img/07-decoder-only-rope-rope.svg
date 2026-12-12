@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380" role="img"><title>RoPE: 位置がずれても、位置の差が同じなら回転後の Q と K のなす角は同じ</title><defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:14px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.ax{stroke:#B4B2A9;stroke-width:1}.g{stroke:#0F6E56;stroke-width:2.5;fill:none}.r{stroke:#993C1D;stroke-width:2.5;fill:none}.gd{stroke:#0F6E56;stroke-width:1.5;fill:none;stroke-dasharray:5 4;opacity:0.55}.rd{stroke:#993C1D;stroke-width:1.5;fill:none;stroke-dasharray:5 4;opacity:0.55}.tg{font-size:13px;fill:#0F6E56}.tr{font-size:13px;fill:#993C1D}</style>
+<rect width="680" height="380" fill="#FFFFFF"/>
+<text class="th" x="170" y="28" text-anchor="middle">Q が位置 2、K が位置 1</text>
+<text class="th" x="510" y="28" text-anchor="middle">Q が位置 7、K が位置 6</text>
+<line class="ax" x1="40" y1="180" x2="300" y2="180"/><line class="ax" x1="170" y1="50" x2="170" y2="310"/>
+<line class="gd" x1="170" y1="180" x2="200" y2="120"/><line class="rd" x1="170" y1="180" x2="260" y2="150"/>
+<text class="ts" x="194" y="112">q</text><text class="ts" x="266" y="154">k</text>
+<line class="g" x1="170" y1="180" x2="134.3" y2="125.9" marker-end="url(#ag)"/>
+<line class="r" x1="170" y1="180" x2="231.4" y2="110.8" marker-end="url(#ar)"/>
+<text class="tg" x="62" y="116">q を 60° 回転</text>
+<text class="tr" x="226" y="94">k を 30° 回転</text>
+<path d="M 189.9 157.6 A 30 30 0 0 0 153.5 155" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>
+<text class="t" x="160" y="142">75°</text>
+<line class="ax" x1="380" y1="180" x2="640" y2="180"/><line class="ax" x1="510" y1="50" x2="510" y2="310"/>
+<line class="gd" x1="510" y1="180" x2="540" y2="120"/><line class="rd" x1="510" y1="180" x2="600" y2="150"/>
+<text class="ts" x="544" y="116">q</text><text class="ts" x="606" y="154">k</text>
+<line class="g" x1="510" y1="180" x2="513.9" y2="244.7" marker-end="url(#ag)"/>
+<line class="r" x1="510" y1="180" x2="422.8" y2="209.1" marker-end="url(#ar)"/>
+<text class="tg" x="522" y="262">q を 210° 回転</text>
+<text class="tr" x="386" y="232">k を 180° 回転</text>
+<path d="M 481.5 189.5 A 30 30 0 0 0 511.8 210" fill="none" stroke="#2C2C2A" stroke-width="1.5"/>
+<text class="t" x="470" y="218">75°</text>
+<text class="t" x="340" y="338" text-anchor="middle">どちらも位置の差は 1。回転後の2本のなす角は同じ 75° で、内積も同じ 1.830 になる。</text>
+<text class="ts" x="340" y="362" text-anchor="middle">q = (1, 2)、k = (3, 1)、1位置あたり 30° 回転する場合。破線は回転前。</text>
+</svg>
