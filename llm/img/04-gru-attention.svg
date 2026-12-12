@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img"><title>Attention 付き Seq2Seq で Decoder が1語を出すときの流れ</title><defs><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:13px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.enc{fill:#E1F5EE;stroke:#0F6E56}.dec{fill:#FAECE7;stroke:#993C1D}.ctx{fill:#F1EFE8;stroke:#888780}.w{stroke:#0F6E56;fill:none}.ld{stroke:#993C1D;stroke-width:2;fill:none}.te{font-size:12px;fill:#0F6E56}.td{font-size:12px;fill:#993C1D}</style>
+<rect width="680" height="350" fill="#FFFFFF"/>
+<text class="td" x="20" y="24">Decoder の状態</text>
+<rect class="dec" x="130" y="40" width="120" height="38" rx="6"/><text class="th" x="190" y="64" text-anchor="middle">1つ前の状態</text>
+<rect class="dec" x="290" y="40" width="100" height="38" rx="6"/><text class="th" x="340" y="64" text-anchor="middle">今の状態</text>
+<line class="ld" x1="250" y1="59" x2="286" y2="59" marker-end="url(#ad)"/>
+<line class="ld" x1="390" y1="59" x2="440" y2="59" marker-end="url(#ad)"/><text class="t" x="448" y="64">出力「りんご」</text>
+<rect class="ctx" x="270" y="130" width="140" height="40" rx="6"/><text class="th" x="340" y="155" text-anchor="middle">文脈ベクトル c</text>
+<line class="ld" x1="340" y1="130" x2="340" y2="82" marker-end="url(#ad)"/>
+<path d="M190,78 L190,150 L266,150" stroke="#993C1D" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ad)"/>
+<text class="td" x="182" y="112" text-anchor="end">重み α の計算に使う</text>
+<line class="w" x1="120" y1="250" x2="318" y2="172" stroke-width="1"/>
+<line class="w" x1="230" y1="250" x2="329" y2="172" stroke-width="1"/>
+<line class="w" x1="340" y1="250" x2="340" y2="172" stroke-width="1.5"/>
+<line class="w" x1="450" y1="250" x2="351" y2="172" stroke-width="2.5"/>
+<line class="w" x1="560" y1="250" x2="364" y2="172" stroke-width="8"/>
+<text class="te" x="196" y="216" text-anchor="end">0.02</text><text class="te" x="254" y="222" text-anchor="end">0.03</text><text class="te" x="346" y="222">0.05</text><text class="te" x="430" y="228">0.10</text><text class="te" x="486" y="206">0.80</text>
+<rect class="enc" x="85" y="250" width="70" height="36" rx="6"/><rect class="enc" x="195" y="250" width="70" height="36" rx="6"/><rect class="enc" x="305" y="250" width="70" height="36" rx="6"/><rect class="enc" x="415" y="250" width="70" height="36" rx="6"/><rect class="enc" x="525" y="250" width="70" height="36" rx="6"/>
+<text class="th" x="120" y="273" text-anchor="middle">h1</text><text class="th" x="230" y="273" text-anchor="middle">h2</text><text class="th" x="340" y="273" text-anchor="middle">h3</text><text class="th" x="450" y="273" text-anchor="middle">h4</text><text class="th" x="560" y="273" text-anchor="middle">h5</text>
+<text class="t" x="120" y="306" text-anchor="middle">I</text><text class="t" x="230" y="306" text-anchor="middle">am</text><text class="t" x="340" y="306" text-anchor="middle">eating</text><text class="t" x="450" y="306" text-anchor="middle">an</text><text class="t" x="560" y="306" text-anchor="middle">apple</text>
+<text class="te" x="20" y="273">Encoder</text>
+<text class="ts" x="20" y="336">線の太さと数字が重み α（合計 1）。c は Encoder の全状態の加重平均。数字は説明用で、実測ではない。</text>
+</svg>

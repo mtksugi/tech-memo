@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img"><title>Seq2Seq の Encoder と Decoder</title><defs><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/></marker><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#993C1D"/></marker></defs><style>text{font-family:sans-serif}.th{font-size:13px;font-weight:600;fill:#2C2C2A}.ts{font-size:12px;fill:#5F5E5A}.t{font-size:13px;fill:#2C2C2A}.enc{fill:#E1F5EE;stroke:#0F6E56}.dec{fill:#FAECE7;stroke:#993C1D}.le{stroke:#0F6E56;stroke-width:2;fill:none}.ld{stroke:#993C1D;stroke-width:2;fill:none}.te{font-size:13px;fill:#0F6E56}.td{font-size:13px;fill:#993C1D}</style>
+<rect width="680" height="290" fill="#FFFFFF"/>
+<text class="te" x="20" y="28">Encoder（入力側の LSTM）</text>
+<text class="td" x="410" y="28">Decoder（出力側の LSTM）</text>
+<rect class="enc" x="20" y="116" width="56" height="38" rx="6"/><rect class="enc" x="90" y="116" width="56" height="38" rx="6"/><rect class="enc" x="160" y="116" width="56" height="38" rx="6"/><rect class="enc" x="230" y="116" width="56" height="38" rx="6"/><rect class="enc" x="300" y="116" width="56" height="38" rx="6"/>
+<text class="ts" x="48" y="140" text-anchor="middle">LSTM</text><text class="ts" x="118" y="140" text-anchor="middle">LSTM</text><text class="ts" x="188" y="140" text-anchor="middle">LSTM</text><text class="ts" x="258" y="140" text-anchor="middle">LSTM</text><text class="ts" x="328" y="140" text-anchor="middle">LSTM</text>
+<line class="le" x1="76" y1="135" x2="87" y2="135" marker-end="url(#ae)"/><line class="le" x1="146" y1="135" x2="157" y2="135" marker-end="url(#ae)"/><line class="le" x1="216" y1="135" x2="227" y2="135" marker-end="url(#ae)"/><line class="le" x1="286" y1="135" x2="297" y2="135" marker-end="url(#ae)"/>
+<line class="le" x1="48" y1="186" x2="48" y2="158" marker-end="url(#ae)"/><line class="le" x1="118" y1="186" x2="118" y2="158" marker-end="url(#ae)"/><line class="le" x1="188" y1="186" x2="188" y2="158" marker-end="url(#ae)"/><line class="le" x1="258" y1="186" x2="258" y2="158" marker-end="url(#ae)"/><line class="le" x1="328" y1="186" x2="328" y2="158" marker-end="url(#ae)"/>
+<text class="t" x="48" y="204" text-anchor="middle">I</text><text class="t" x="118" y="204" text-anchor="middle">am</text><text class="t" x="188" y="204" text-anchor="middle">eating</text><text class="t" x="258" y="204" text-anchor="middle">an</text><text class="t" x="328" y="204" text-anchor="middle">apple</text>
+<line x1="356" y1="135" x2="406" y2="135" stroke="#2C2C2A" stroke-width="3" marker-end="url(#ad)"/>
+<text class="th" x="382" y="106" text-anchor="middle">最後の</text><text class="th" x="382" y="122" text-anchor="middle">状態</text>
+<rect class="dec" x="410" y="116" width="56" height="38" rx="6"/><rect class="dec" x="480" y="116" width="56" height="38" rx="6"/><rect class="dec" x="550" y="116" width="56" height="38" rx="6"/>
+<text class="ts" x="438" y="140" text-anchor="middle">LSTM</text><text class="ts" x="508" y="140" text-anchor="middle">LSTM</text><text class="ts" x="578" y="140" text-anchor="middle">LSTM</text>
+<line class="ld" x1="466" y1="135" x2="477" y2="135" marker-end="url(#ad)"/><line class="ld" x1="536" y1="135" x2="547" y2="135" marker-end="url(#ad)"/><line class="ld" x1="606" y1="135" x2="630" y2="135" marker-end="url(#ad)"/>
+<text class="t" x="648" y="140" text-anchor="middle">…</text>
+<line class="ld" x1="438" y1="186" x2="438" y2="158" marker-end="url(#ad)"/><line class="ld" x1="508" y1="186" x2="508" y2="158" marker-end="url(#ad)"/><line class="ld" x1="578" y1="186" x2="578" y2="158" marker-end="url(#ad)"/>
+<text class="ts" x="438" y="204" text-anchor="middle">&lt;START&gt;</text><text class="t" x="508" y="204" text-anchor="middle">私</text><text class="t" x="578" y="204" text-anchor="middle">は</text>
+<line class="ld" x1="438" y1="116" x2="438" y2="84" marker-end="url(#ad)"/><line class="ld" x1="508" y1="116" x2="508" y2="84" marker-end="url(#ad)"/><line class="ld" x1="578" y1="116" x2="578" y2="84" marker-end="url(#ad)"/>
+<text class="t" x="438" y="72" text-anchor="middle">私</text><text class="t" x="508" y="72" text-anchor="middle">は</text><text class="t" x="578" y="72" text-anchor="middle">りんご</text>
+<text class="ts" x="410" y="52">各時刻の出力（次の単語の予測）</text>
+<text class="ts" x="20" y="244">Encoder から Decoder へ渡るのは、入力を読み終えたときの状態（固定長のベクトル）だけ。</text>
+<text class="ts" x="20" y="264">Decoder は、1つ前の単語を入力にして次の単語を出す。これを終了の記号が出るまで繰り返す。</text>
+</svg>

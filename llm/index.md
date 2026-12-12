@@ -21,7 +21,7 @@ LLM（大規模言語モデル）の仕組みを、ニューラルネットの�
 ## 第2部 系列モデルから Transformer へ
 
 5. [RNN と LSTM 系列を扱うネットワークと勾配消失](03-rnn-lstm.html)
-6. GRU
+6. [GRU と Seq2Seq、Attention の登場](04-gru.html)
 7. [Self-Attention と Transformer](05-self-attention-transformer.html)
 8. [Transformer の Encoder / Decoder ブロック](06-transformer-encoder-decoder.html)
 9. [Decoder-only モデルと RoPE](07-decoder-only-rope.html)
